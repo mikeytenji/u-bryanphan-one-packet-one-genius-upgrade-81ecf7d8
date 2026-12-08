@@ -25,4 +25,8 @@ if (envOut && path.isAbsolute(envOut)) {
 
 fs.mkdirSync(outDir, { recursive: true });
 fs.writeFileSync(path.join(outDir, "entry.txt"), text, "utf8");
+const written = fs.readFileSync(path.join(outDir, "entry.txt"), "utf8");
+if (written !== text) {
+  throw new Error("entry.txt read-back does not match the intended text");
+}
 process.stdout.write(text + String.fromCharCode(10));
